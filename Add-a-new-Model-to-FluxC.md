@@ -1,5 +1,3 @@
-# Add a new Model to FluxC
-
 * Create a new class in `org.wordpress.android.fluxc.model`, this new class should implements `Identifiable`, minimum Model sample:
 ```java
 @Table
