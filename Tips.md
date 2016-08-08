@@ -1,0 +1,1 @@
+* Use [Paw](https://paw.cloud/) if you have to implement and test the .com REST API or the XMLRPC API
