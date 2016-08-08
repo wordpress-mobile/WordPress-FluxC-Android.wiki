@@ -1,2 +1,0 @@
-# FluxC developer documentation
-
