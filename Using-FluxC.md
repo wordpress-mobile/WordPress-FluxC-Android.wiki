@@ -21,7 +21,7 @@ protected void onCreate(Bundle savedInstanceState) {
         ...
 ```
 
-* Inject any FluxC stores needed by the fragment:
+* Inject any needed FluxC stores:
 
    ```java
 public class PostsFragment extends Fragment {
@@ -104,7 +104,7 @@ public void onPostChanged(OnPostChanged event) {
 }
 ```
 
-## Notes:
+### Notes:
 
 * All actions generate an `OnChanged` event, whether they succeeded or not
 * The same `OnChanged` event is emitted in case of success or failure; the difference is that `OnChanged.isError()` will be `true` in case of failure, and `OnChanged.error` will contain error details
