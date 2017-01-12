@@ -83,7 +83,7 @@ mDispatcher.dispatch(PostActionBuilder.newFetchPostsAction(payload));
 
 Dispatched actions will eventually result (asynchronously) in an [`OnChanged`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/11761e629cc1700a11ff8dd6b40de3e5c4f64789/fluxc/src/main/java/org/wordpress/android/fluxc/store/Store.java#L16) event, which the dispatching activity or fragment should listen for if it needs to act on the results of the action.
 
-## Receiving OnChanged events
+# Receiving OnChanged events
 
 Any dispatched action will eventually result in a [`OnChanged`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/11761e629cc1700a11ff8dd6b40de3e5c4f64789/fluxc/src/main/java/org/wordpress/android/fluxc/store/Store.java#L16) event. This event will be emitted asynchronously, and the calling activity needs to listen for the event in order to be notified of the result of the action.
 
@@ -104,13 +104,13 @@ public void onPostChanged(OnPostChanged event) {
 }
 ```
 
-### Notes:
+## Notes:
 
 * All actions generate an `OnChanged` event, whether they succeeded or not
 * The same `OnChanged` event is emitted in case of success or failure; the difference is that `OnChanged.isError()` will be `true` in case of failure, and `OnChanged.error` will contain error details
 * Some `OnChanged` events have a `causeOfChange` field, which specifies the action that resulted in this `OnChanged` event. For example, the `FETCH_POSTS` and `DELETE_POST` actions both result in an `OnPostChanged` action, and we can check the origin using `causeOfChange`. `OnPostUploaded`, on the other hand, is only emitted as a result of `PUSH_POST`, and so doesn't have a `causeOfChange`.
 
-## Working with Models
+# Working with Models
 
 In general, instantiating Models directly using should be avoided. This is because the model won't exist in the local DB and so lack a local ID, and this may cause unexpected behaviour.
 
