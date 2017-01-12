@@ -81,11 +81,34 @@ FetchPostsPayload payload = new FetchPostsPayload(mSite);
 mDispatcher.dispatch(PostActionBuilder.newFetchPostsAction(payload));
 ```
 
-Dispatched actions should eventually result (asynchronously) in an [`OnChanged`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/11761e629cc1700a11ff8dd6b40de3e5c4f64789/fluxc/src/main/java/org/wordpress/android/fluxc/store/Store.java#L16) event, which the dispatching activity or fragment should listen for if it needs to act on the results of the action.
+Dispatched actions will eventually result (asynchronously) in an [`OnChanged`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/11761e629cc1700a11ff8dd6b40de3e5c4f64789/fluxc/src/main/java/org/wordpress/android/fluxc/store/Store.java#L16) event, which the dispatching activity or fragment should listen for if it needs to act on the results of the action.
 
 ## Receiving OnChanged events
 
-TODO
+Any dispatched action will eventually result in a [`OnChanged`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/11761e629cc1700a11ff8dd6b40de3e5c4f64789/fluxc/src/main/java/org/wordpress/android/fluxc/store/Store.java#L16) event. This event will be emitted asynchronously, and the calling activity needs to listen for the event in order to be notified of the result of the action.
+
+For example, a `FETCH_POSTS` action will result in a `OnPostChanged` event once the network call has completed and the database updated:
+
+```java
+@SuppressWarnings("unused")
+@Subscribe(threadMode = ThreadMode.MAIN)
+public void onPostChanged(OnPostChanged event) {
+	if (event.isError()) {
+		prependToLog("Error from " + event.causeOfChange + " - error: " + event.error.type);
+		return;
+	}
+
+	if (event.causeOfChange.equals(PostAction.FETCH_POSTS)) {
+		prependToLog("Fetched " + event.rowsAffected + " posts from: " + firstSite.getName());
+	}
+}
+```
+
+### Notes:
+
+* All actions generate an `OnChanged` event, whether they succeeded or not
+* The same `OnChanged` event is emitted in case of success or failure; the difference is that `OnChanged.isError()` will be `true` in case of failure, and `OnChanged.error` will contain error details
+* Some `OnChanged` events have a `causeOfChange` field, which specifies the action that resulted in this `OnChanged` event. For example, the `FETCH_POSTS` and `DELETE_POST` actions both result in an `OnPostChanged` action, and we can check the origin using `causeOfChange`. `OnPostUploaded`, on the other hand, is only emitted as a result of `PUSH_POST`, and so doesn't have a `causeOfChange`.
 
 ## Working with Models
 
