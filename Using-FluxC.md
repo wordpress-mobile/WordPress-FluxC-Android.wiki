@@ -83,6 +83,8 @@ mDispatcher.dispatch(PostActionBuilder.newFetchPostsAction(payload));
 
 Dispatched actions will eventually result (asynchronously) in an [`OnChanged`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/11761e629cc1700a11ff8dd6b40de3e5c4f64789/fluxc/src/main/java/org/wordpress/android/fluxc/store/Store.java#L16) event, which the dispatching activity or fragment should listen for if it needs to act on the results of the action.
 
+**Note**: For the dispatcher to work, the activity or fragment using it must be subscribed to at least one `OnChanged` event.
+
 # Receiving OnChanged events
 
 Any dispatched action will eventually result in a [`OnChanged`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/11761e629cc1700a11ff8dd6b40de3e5c4f64789/fluxc/src/main/java/org/wordpress/android/fluxc/store/Store.java#L16) event. This event will be emitted asynchronously, and the calling activity needs to listen for the event in order to be notified of the result of the action.
