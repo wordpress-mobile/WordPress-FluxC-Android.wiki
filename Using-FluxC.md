@@ -131,3 +131,7 @@ mPostStore.instantiatePostModel();
 ### Non-'draftable' models
 
 Non-'draftable' models, that aren't intended to be persisted before they're uploaded, should be instantiated as normal objects (`new XModel()`).
+
+## Using models
+
+For consistency and clarity, avoid passing pieces of models (e.g. the ID) between activities or fragments, and instead serialize and de-serialize the entire model.
