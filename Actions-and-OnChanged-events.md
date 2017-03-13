@@ -18,3 +18,17 @@
 | `AUTHENTICATE`  | `OnAuthenticationChanged`  | Attempt to sign in to WordPress.com account |
 | `DISCOVER_ENDPOINT`  | `OnDiscoveryResponse`  | Discover the API endpoint for a self-hosted site |
 | `SEND_AUTH_EMAIL`  | `OnAuthEmailSent` | Send magic link e-mail |
+
+## Comment
+| Action  | OnChanged event | Description |
+| ------------- | ------------- | ------------- |
+| `FETCH_COMMENTS`  | `OnCommentChanged`  | Fetch all comments for site |
+| `FETCH_COMMENT`  | `OnCommentChanged`  | Fetch single comment for site |
+| `CREATE_NEW_COMMENT`  | `OnCommentChanged`  | Create new comment |
+| `PUSH_COMMENT`  | `OnCommentChanged`  | Publish a comment |
+| `DELETE_COMMENT`  | `OnCommentChanged` | Delete a comment from the server |
+| `LIKE_COMMENT`  | `OnCommentChanged` | Like a comment |
+| `UPDATE_COMMENT`  | `OnCommentChanged` | Update local comment data |
+| `REMOVE_COMMENTS`  | `OnCommentChanged` | Remove all persisted comments for site |
+| `REMOVE_COMMENT`  | `OnCommentChanged` | Remove a persisted comment for site |
+| `REMOVE_ALL_COMMENTS`  | `OnCommentChanged` | Remove all persisted comments |
