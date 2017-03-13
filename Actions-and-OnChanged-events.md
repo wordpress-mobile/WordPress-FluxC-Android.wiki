@@ -12,7 +12,7 @@
 | `UPDATE_ACCESS_TOKEN`  | `OnAuthenticationChanged` | Update in-memory and persisted Access Token |
 | `SIGN_OUT`  | `OnAuthenticationChanged` | Delete persisted Account, reset in-memory Account, delete access token |
 
-## Authentication (WordPress.com)
+## Authentication
 | Action  | OnChanged event | Description |
 | ------------- | ------------- | ------------- |
 | `AUTHENTICATE`  | `OnAuthenticationChanged`  | Attempt to sign in to WordPress.com account |
