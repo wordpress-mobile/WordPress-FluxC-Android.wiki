@@ -114,14 +114,20 @@ public void onPostChanged(OnPostChanged event) {
 
 # Working with Models
 
-In general, instantiating Models directly using should be avoided. This is because the model won't exist in the local DB and so lack a local ID, and this may cause unexpected behaviour.
+## Creating models
 
-Depending on the situation, obtaining a Model object may require:
+The way to create a new model depends on what you intend to do with it.
 
-* Querying the store
-* Cloning an existing Model
-* Dispatching an `INSTANTIATE_X` action and receiving a Model from the resulting `OnXInstantiated` event
+### 'Draftable' models
 
-For example, dispatching an `INSTANTIATE_POST` action will prompt the `PostStore` to create a new `PostModel`, store it in the local db and emit it in an `OnPostInstantiated` event. The `PostModel` can now be used as a draft post.
+'Draftable' models, like posts and media, which we store local-only versions of, should not be created directly using `new XModel()`. This is because the model won't exist in the local DB and so lack a local ID, and this may cause unexpected behaviour when attempting to save the model later on.
 
-An exception to this is for temporary models that aren't intended to be used outside the UI, and for models currently lacking draft support, where the db shouldn't contain any Models that don't correspond to a server-side object. Currently, this includes `CommentModel`s and `TermModel`s. In such cases, instantiating a model directly is permissible.
+To receive a new model with a local ID, use `instantiate` methods from the corresponding Store. For example,
+
+```java
+mPostStore.instantiatePostModel();
+```
+
+### Non-'draftable' models
+
+Non-'draftable' models, that aren't intended to be persisted before they're uploaded, should be instantiated as normal objects (`new XModel()`).
