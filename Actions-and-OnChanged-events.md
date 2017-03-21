@@ -1,4 +1,4 @@
-## Account (WordPress.com)
+## Accounts (WordPress.com)
 | Action  | OnChanged event | Description |
 | ------------- | ------------- | ------------- |
 | `FETCH_ACCOUNT`  | `OnAccountChanged`  | Request fetch of account information |
@@ -19,16 +19,68 @@
 | `DISCOVER_ENDPOINT`  | `OnDiscoveryResponse`  | Discover the API endpoint for a self-hosted site |
 | `SEND_AUTH_EMAIL`  | `OnAuthEmailSent` | Send magic link e-mail |
 
-## Comment
+## Comments
 | Action  | OnChanged event | Description |
 | ------------- | ------------- | ------------- |
 | `FETCH_COMMENTS`  | `OnCommentChanged`  | Fetch all comments for site |
 | `FETCH_COMMENT`  | `OnCommentChanged`  | Fetch single comment for site |
-| `CREATE_NEW_COMMENT`  | `OnCommentChanged`  | Create new comment |
-| `PUSH_COMMENT`  | `OnCommentChanged`  | Publish a comment |
+| `CREATE_NEW_COMMENT`  | `OnCommentChanged`  | Publish a new comment |
+| `PUSH_COMMENT`  | `OnCommentChanged`  | Edit an existing comment |
 | `DELETE_COMMENT`  | `OnCommentChanged` | Delete a comment from the server |
 | `LIKE_COMMENT`  | `OnCommentChanged` | Like a comment |
 | `UPDATE_COMMENT`  | `OnCommentChanged` | Update local comment data |
-| `REMOVE_COMMENTS`  | `OnCommentChanged` | Remove all persisted comments for site |
-| `REMOVE_COMMENT`  | `OnCommentChanged` | Remove a persisted comment for site |
-| `REMOVE_ALL_COMMENTS`  | `OnCommentChanged` | Remove all persisted comments |
+| `REMOVE_COMMENTS`  | `OnCommentChanged` | Remove all locally persisted comments for site |
+| `REMOVE_COMMENT`  | `OnCommentChanged` | Remove a locally persisted comment |
+| `REMOVE_ALL_COMMENTS`  | `OnCommentChanged` | Remove all locally persisted comments (all sites) |
+
+## Media
+| Action  | OnChanged event | Description |
+| ------------- | ------------- | ------------- |
+| `FETCH_MEDIA_LIST`  | `OnMediaListFetched`  | Fetch all media for site |
+| `FETCH_MEDIA`  | `OnMediaChanged`  | Fetch single media for site |
+| `UPLOAD_MEDIA`  | `OnMediaUploaded`  | Upload a media item |
+| `CANCEL_MEDIA_UPLOAD`  | `OnMediaUploaded` | Cancel an in-progress media upload |
+| `PUSH_MEDIA`  | `OnMediaChanged`  | Update properties of existing media file on server |
+| `DELETE_MEDIA`  | `OnMediaChanged` | Delete a media item from the server |
+| `UPDATE_MEDIA`  | `OnMediaChanged` | Update local media data |
+| `REMOVE_MEDIA`  | `OnMediaChanged` | Remove a locally persisted media item |
+| `REMOVE_ALL_MEDIA`  | `OnMediaChanged` | Remove all locally persisted media (all sites) |
+
+## Posts
+| Action  | OnChanged event | Description |
+| ------------- | ------------- | ------------- |
+| `FETCH_POSTS`  | `OnPostChanged`  | Fetch all posts for site |
+| `FETCH_PAGES`  | `OnPostChanged`  | Fetch all pages for site |
+| `FETCH_POST`  | `OnPostChanged`  | Fetch single post for site |
+| `PUSH_POST`  | `OnPostUploaded`  | Upload a new post or update an existing one |
+| `DELETE_POST`  | `OnPostChanged` | Delete a post from the server |
+| `UPDATE_POST`  | `OnPostChanged` | Update local post data |
+| `REMOVE_POST`  | `OnPostChanged` | Remove a locally persisted post |
+| `REMOVE_ALL_POSTS`  | `OnPostChanged` | Remove all locally persisted posts (all sites) |
+
+## Sites
+| Action  | OnChanged event | Description |
+| ------------- | ------------- | ------------- |
+| `FETCH_SITES`  | `OnSiteChanged`  | Fetch all sites for current WordPress.com site (includes Jetpack sites) |
+| `FETCH_SITES_XML_RPC`  | `OnSiteChanged`  | Fetch all XML-RPC sites from the given endpoint URL |
+| `FETCH_SITE`  | `OnSiteChanged`  | Fetch single site information (any API) |
+| `CREATE_NEW_SITE`  | `OnNewSiteCreated`  | Create new WordPress.com site (can be used to validate the site before creation) |
+| `FETCH_POST_FORMATS`  | `OnPostFormatsChanged`  | Fetch post formats for site |
+| `DELETE_SITE`  | `OnSiteDeleted` | Delete a site (from the server) |
+| `EXPORT_SITE`  | `OnSiteExported` | Export site |
+| `IS_WPCOM_URL`  | `OnURLChecked` | Check if given URL is a WordPress.com site |
+| `UPDATE_SITE` | `OnSiteChanged` | Update local site data |
+| `REMOVE_SITE`  | `OnSiteRemoved` | Remove a locally persisted site |
+| `REMOVE_WPCOM_AND_JETPACK_SITES`  | `OnSiteRemoved` | Remove all locally persisted sites for WordPress.com account (includes Jetpack sites) |
+| `REMOVE_ALL_SITES`  | `OnAllSitesRemoved` | Remove all locally persisted sites |
+
+## Taxonomies
+| Action  | OnChanged event | Description |
+| ------------- | ------------- | ------------- |
+| `FETCH_CATEGORIES`  | `OnTaxonomyChanged`  | Fetch all categories for site |
+| `FETCH_TAGS`  | `OnTaxonomyChanged`  | Fetch all tags for site |
+| `FETCH_TERMS`  | `OnTaxonomyChanged`  | Fetch all terms of a given taxonomy for site |
+| `FETCH_TERM  | `OnTaxonomyChanged`  | Fetch single term for site |
+| `PUSH_TERM`  | `OnTermUploaded`  | Upload a new term to site |
+| `UPDATE_TERM`  | `OnTaxonomyChanged` | Update local term data |
+| `REMOVE_ALL_TERMS`  | `OnTaxonomyChanged` | Remove all locally persisted terms (all sites) |
