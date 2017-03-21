@@ -4,9 +4,7 @@ The following examples use snippets from the FluxC Example app.
 
 # Initial setup
 
-* Set up a [Component](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/11761e629cc1700a11ff8dd6b40de3e5c4f64789/example/src/main/java/org/wordpress/android/fluxc/example/AppComponent.java)
-* TODO
-* ...
+See the [example app](https://github.com/wordpress-mobile/WordPress-FluxC-Android/example) for guidance on how to set up FluxC in a new app.
 
 # Using a Store in an Activity or Fragment
 
