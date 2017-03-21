@@ -1,7 +1,7 @@
 # Using FluxC as a library
 * [General Architecture](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/Architecture)
 * [Using FluxC](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/Using-FluxC)
-* [Actions and OnChanged events](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/Actions-and-OnChanged-events)
+* [Map of Actions to OnChanged events](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/Actions-and-OnChanged-events)
 
 # Contributing to FluxC
 
