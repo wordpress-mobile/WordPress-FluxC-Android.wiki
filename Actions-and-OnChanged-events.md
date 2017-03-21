@@ -80,7 +80,7 @@
 | `FETCH_CATEGORIES`  | `OnTaxonomyChanged`  | Fetch all categories for site |
 | `FETCH_TAGS`  | `OnTaxonomyChanged`  | Fetch all tags for site |
 | `FETCH_TERMS`  | `OnTaxonomyChanged`  | Fetch all terms of a given taxonomy for site |
-| `FETCH_TERM  | `OnTaxonomyChanged`  | Fetch single term for site |
+| `FETCH_TERM`  | `OnTaxonomyChanged`  | Fetch single term for site |
 | `PUSH_TERM`  | `OnTermUploaded`  | Upload a new term to site |
 | `UPDATE_TERM`  | `OnTaxonomyChanged` | Update local term data |
 | `REMOVE_ALL_TERMS`  | `OnTaxonomyChanged` | Remove all locally persisted terms (all sites) |
