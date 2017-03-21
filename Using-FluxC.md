@@ -93,14 +93,14 @@ For example, a `FETCH_POSTS` action will result in a `OnPostChanged` event once 
 @SuppressWarnings("unused")
 @Subscribe(threadMode = ThreadMode.MAIN)
 public void onPostChanged(OnPostChanged event) {
-	if (event.isError()) {
-		prependToLog("Error from " + event.causeOfChange + " - error: " + event.error.type);
-		return;
-	}
+    if (event.isError()) {
+        prependToLog("Error from " + event.causeOfChange + " - error: " + event.error.type);
+        return;
+    }
 
-	if (event.causeOfChange.equals(PostAction.FETCH_POSTS)) {
-		prependToLog("Fetched " + event.rowsAffected + " posts from: " + firstSite.getName());
-	}
+    if (event.causeOfChange.equals(PostAction.FETCH_POSTS)) {
+        prependToLog("Fetched " + event.rowsAffected + " posts from: " + firstSite.getName());
+    }
 }
 ```
 
