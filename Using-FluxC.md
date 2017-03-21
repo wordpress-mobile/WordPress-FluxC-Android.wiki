@@ -13,20 +13,20 @@ The following examples use snippets from the FluxC Example app.
 * Add the activity to the [Component](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/11761e629cc1700a11ff8dd6b40de3e5c4f64789/example/src/main/java/org/wordpress/android/fluxc/example/AppComponent.java#L27)
 * Inject the fragment into the current Component instance when the activity is created onCreate:
 
-   ```java
+```java
 @Override
 protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        ((ExampleApp) getApplication()).component().inject(this);
-        ...
+    super.onCreate(savedInstanceState);
+    ((ExampleApp) getApplication()).component().inject(this);
+    ...
 ```
 
 * Inject any needed FluxC stores:
 
-   ```java
+```java
 public class PostsFragment extends Fragment {
-        @Inject PostStore mPostStore;
-        ...
+    @Inject PostStore mPostStore;
+    ...
 ```
 
 The injected `PostStore` can now be used to fetch data from the store.
