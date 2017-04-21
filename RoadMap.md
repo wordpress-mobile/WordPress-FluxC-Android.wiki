@@ -8,21 +8,25 @@
 
 # Version 0.5
 
-* Implement a NotificationStore
+* Implement a PeopleStore (to manage users / followers)
 
 # Version 0.6
 
-* Implement a StatsStore
+* Implement a NotificationStore
 
 # Version 0.7
 
-* Implement a ReaderStore
+* Implement a StatsStore
 
 # Version 0.8
 
-* Implement a PlanStore
+* Implement a ReaderStore
 
 # Version 0.9
+
+* Implement a PlanStore
+
+# Version 0.10
 
 * Implement all WP REST API network calls needed to replace the XMLRPC client.
 
