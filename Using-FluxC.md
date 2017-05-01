@@ -4,10 +4,9 @@ The following examples use snippets from the FluxC Example app.
 
 # Initial setup
 
-See the [example app](https://github.com/wordpress-mobile/WordPress-FluxC-Android/tree/develop/example) for a working example of FluxC in a new app.
+See the [example app](https://github.com/wordpress-mobile/WordPress-FluxC-Android/tree/develop/example) for a working example of FluxC in a new app. Here are step by step instructions:
 
-## Inital setup step by step:
-### 1. Set up FluxC imports
+## 1. Set up FluxC imports
 
 FluxC uses [JitPack](https://github.com/jitpack/jitpack.io/blob/master/README.md) to provide ready-to-use artifacts of any branch or commit.
 
@@ -22,7 +21,7 @@ allprojects {
 }
 ```
 
-2. Add the FluxC dependency to your module-level `build.gradle`
+2. Add the FluxC dependency to your module-level `build.gradle`:
 ```
 dependencies {
     compile 'com.github.wordpress-mobile.WordPress-FluxC-Android:fluxc:develop-SNAPSHOT'
