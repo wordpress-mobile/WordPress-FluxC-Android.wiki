@@ -4,7 +4,133 @@ The following examples use snippets from the FluxC Example app.
 
 # Initial setup
 
-See the [example app](https://github.com/wordpress-mobile/WordPress-FluxC-Android/tree/develop/example) for guidance on how to set up FluxC in a new app.
+See the [example app](https://github.com/wordpress-mobile/WordPress-FluxC-Android/tree/develop/example) for a working example on how to set up FluxC in a new app.
+
+## Inital setup step by step:
+### 1. Set up FluxC imports
+
+FluxC uses JitPack - full steps are [here](https://github.com/jitpack/jitpack.io/blob/master/README.md#building-with-jitpack)
+
+1. Add the JitPack repository to your project's root `build.gradle`:
+
+```
+allprojects {
+    repositories {
+        jcenter()
+        maven { url "https://jitpack.io" }
+    }
+}
+```
+
+2. Add the FluxC dependency to your module-level `build.gradle`
+```
+dependencies {
+    compile 'com.github.wordpress-mobile.WordPress-FluxC-Android:fluxc:develop-SNAPSHOT'
+}
+````
+
+Note: Using `develop-SNAPSHOT` will always use the latest state (snapshot) of FluxC's `develop` branch, which may break your build as changes are made to FluxC. You can instead point to any commit hash permanently using:
+
+```
+dependencies {
+    compile 'com.github.wordpress-mobile.WordPress-FluxC-Android:fluxc:2fbd31a89315f826a6028af4285114bf4e09b126'
+}
+````
+
+You can also point to the latest snapshot of any branch (replace `/` with `~` in the branch name):
+
+```
+dependencies {
+    compile 'com.github.wordpress-mobile.WordPress-FluxC-Android:fluxc:issue~555-my-working-branch'
+}
+````
+
+### 2. Set up your `AppComponent`
+
+Create an `AppComponent` interface ([working example](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/develop/example/src/main/java/org/wordpress/android/fluxc/example/AppComponent.java)):
+
+```java
+package com.example.app;
+
+@Singleton
+@Component(modules = {
+        AppContextModule.class,
+        AppSecretsModule.class,
+        ReleaseOkHttpClientModule.class,
+        ReleaseBaseModule.class,
+        ReleaseNetworkModule.class,
+        ReleaseStoreModule.class
+})
+public interface AppComponent {
+    void inject(ExampleApp object);
+}
+```
+
+You'll also need an `Application` class (called `ExampleApp` in the demo code above) ([working example](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/develop/example/src/main/java/org/wordpress/android/fluxc/example/ExampleApp.java)):
+
+```java
+package com.example.app;
+
+public class ExampleApp extends Application {
+    protected AppComponent mComponent;
+
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        initDaggerComponent();
+        component().inject(this);
+        WellSql.init(new WellSqlConfig(getApplicationContext()));
+    }
+
+    public AppComponent component() {
+        return mComponent;
+    }
+
+    protected void initDaggerComponent() {
+        mComponent = DaggerAppComponent.builder()
+                .appContextModule(new AppContextModule(getApplicationContext()))
+                .build();
+    }
+}
+```
+
+Don't forget to [set the app name in `AndroidManifest.xml`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/2fbd31a89315f826a6028af4285114bf4e09b126/example/src/main/AndroidManifest.xml#L6):
+
+```xml
+<manifest ...>
+    <application
+        android:name=".ExampleApp"
+    ...
+    </application>
+</manifest>
+```
+
+You'll also need an [`AppSecretsModule`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/develop/example/src/main/java/org/wordpress/android/fluxc/example/AppSecretsModule.java)
+
+If you want to be able to authenticate with WordPress.com accounts you'll need to set up the OAuth `ID` and `SECRET` for `AppSecretsModule` to use. Set up a `gradle.properties` file in your module directory with the fields:
+
+```
+wp.OAUTH.APP.ID = FIXME
+wp.OAUTH.APP.SECRET = FIXME
+```
+
+And add this to your `gradle.properties` ([working example](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/2fbd31a89315f826a6028af4285114bf4e09b126/example/build.gradle#L43-L50)):
+
+```
+// Add properties named "wp.xxx" to our BuildConfig
+android.buildTypes.all { buildType ->
+    project.properties.any { property ->
+        if (property.key.toLowerCase().startsWith("wp.")) {
+            buildType.buildConfigField "String", property.key.replace("wp.", "").replace(".", "_").toUpperCase(),
+                    "\"${property.value}\""
+        }
+    }
+}
+```
+
+(You'll want to add `gradle.properties` to your `.gitignore` so you don't commit your app secret.
+
+The basic setup for FluxC is now done! The next step is to 'connect' an Activity or Fragment to FluxC so you can use the FluxC stores,
 
 # Using a Store in an Activity or Fragment
 
