@@ -4,12 +4,12 @@ The following examples use snippets from the FluxC Example app.
 
 # Initial setup
 
-See the [example app](https://github.com/wordpress-mobile/WordPress-FluxC-Android/tree/develop/example) for a working example on how to set up FluxC in a new app.
+See the [example app](https://github.com/wordpress-mobile/WordPress-FluxC-Android/tree/develop/example) for a working example of FluxC in a new app.
 
 ## Inital setup step by step:
 ### 1. Set up FluxC imports
 
-FluxC uses JitPack - full steps are [here](https://github.com/jitpack/jitpack.io/blob/master/README.md#building-with-jitpack)
+FluxC uses [JitPack](https://github.com/jitpack/jitpack.io/blob/master/README.md) to provide ready-to-use artifacts of any branch or commit.
 
 1. Add the JitPack repository to your project's root `build.gradle`:
 
@@ -47,7 +47,7 @@ dependencies {
 
 ### 2. Set up your `AppComponent`
 
-Create an `AppComponent` interface ([working example](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/develop/example/src/main/java/org/wordpress/android/fluxc/example/AppComponent.java)):
+Next, create an `AppComponent` interface, which manages the dependency injection needed to use FluxC in your app ([working example](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/develop/example/src/main/java/org/wordpress/android/fluxc/example/AppComponent.java)):
 
 ```java
 package com.example.app;
@@ -105,9 +105,13 @@ Don't forget to [set the app name in `AndroidManifest.xml`](https://github.com/w
 </manifest>
 ```
 
-You'll also need an [`AppSecretsModule`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/develop/example/src/main/java/org/wordpress/android/fluxc/example/AppSecretsModule.java)
+You'll also need an [`AppSecretsModule`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/develop/example/src/main/java/org/wordpress/android/fluxc/example/AppSecretsModule.java).
 
-If you want to be able to authenticate with WordPress.com accounts you'll need to set up the OAuth `ID` and `SECRET` for `AppSecretsModule` to use. Set up a `gradle.properties` file in your module directory with the fields:
+If you want to be able to authenticate with WordPress.com accounts you'll need to set up the OAuth `ID` and `SECRET` for `AppSecretsModule` to use.
+
+### 3. Set up OAuth for WordPress.com support
+
+Set up a `gradle.properties` file in your module directory with the fields:
 
 ```
 wp.OAUTH.APP.ID = FIXME
