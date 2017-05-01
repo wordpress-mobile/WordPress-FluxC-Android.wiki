@@ -44,6 +44,14 @@ dependencies {
 }
 ````
 
+You'll also need to add [Dagger](https://github.com/google/dagger) to your module-level `build.gradle`:
+
+```
+compile 'com.google.dagger:dagger:2.0.2'
+annotationProcessor 'com.google.dagger:dagger-compiler:2.0.2'
+provided 'org.glassfish:javax.annotation:10.0-b28'
+```
+
 ### 2. Set up your `AppComponent`
 
 Next, create an `AppComponent` interface, which manages the dependency injection needed to use FluxC in your app ([working example](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/develop/example/src/main/java/org/wordpress/android/fluxc/example/AppComponent.java)):
