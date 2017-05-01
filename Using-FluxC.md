@@ -133,7 +133,7 @@ android.buildTypes.all { buildType ->
 
 (You'll want to add `gradle.properties` to your `.gitignore` so you don't commit your app secret.
 
-The basic setup for FluxC is now done! The next step is to 'connect' an Activity or Fragment to FluxC so you can use the FluxC stores,
+The basic setup for FluxC is now done! The next step is to 'connect' an Activity or Fragment to FluxC so you can get started sending actions and using Stores.
 
 # Using a Store in an Activity or Fragment
 
