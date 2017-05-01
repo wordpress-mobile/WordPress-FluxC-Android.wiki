@@ -114,7 +114,7 @@ Don't forget to [set the app name in `AndroidManifest.xml`](https://github.com/w
 
 You'll also need an [`AppSecretsModule`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/blob/develop/example/src/main/java/org/wordpress/android/fluxc/example/AppSecretsModule.java).
 
-If you want to be able to authenticate with WordPress.com accounts you'll need to set up the OAuth `ID` and `SECRET` for `AppSecretsModule` to use.
+At this point, you can build the app. If you want to be able to authenticate with WordPress.com accounts, however, you'll also need to set up the OAuth `ID` and `SECRET` for `AppSecretsModule` to use.
 
 ### 3. Set up OAuth for WordPress.com support
 
