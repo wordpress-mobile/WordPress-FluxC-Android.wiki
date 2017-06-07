@@ -270,6 +270,6 @@ Non-'draftable' models, that aren't intended to be persisted before they're uplo
 ## Using models
 
 - For consistency and clarity, avoid passing pieces of models (e.g. the ID) between activities/fragments/methods/services, and instead serialize and de-serialize the entire model.
-- If you are wary that the model might have changed when you receive it (in your method/activity/fragment/service), please use the corresponding FluxC getter method to retrieve a fresh copy when you need it
+- If you are wary that the model might have changed when you receive it (in your method/activity/fragment/service), retrieve a fresh copy from the corresponding store
 
-**NOTE** An exception to this rule is the `PostModel`, which is known to be able to hold up to 2mb in content. For these cases, serializing/deserializing a big object to pass it through to Activities/Fragments in Android could lead to potential problems on low memory devices. **Please consider these cases in a thorough manner and make use of the IDs or other means if you ever find a situation like this.**
+**Note:** An exception to this is the `PostModel`, which is known to be able to hold up to 2MB in content. For these cases, serializing/deserializing a big object to pass it through to activities/fragments in Android could lead to potential problems on low memory devices. In cases like this, **it's safest to pass the local ID of the post through the intent and get a fresh copy of the post from the store in the new activity or fragment**.
