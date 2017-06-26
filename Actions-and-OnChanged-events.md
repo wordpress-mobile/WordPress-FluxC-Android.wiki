@@ -12,7 +12,7 @@ This reference table might be slightly out of date. The best place for a complet
 | `IS_AVAILABLE_EMAIL`  | `OnAvailabilityChecked` | Check if an e-mail address is available to be registered on WordPress.com |
 | `IS_AVAILABLE_USERNAME`  | `OnAvailabilityChecked` | Check if a username is available to be registered on WordPress.com |
 | `UPDATE_ACCESS_TOKEN`  | `OnAuthenticationChanged` | Update in-memory and persisted Access Token |
-| `SIGN_OUT`  | `OnAuthenticationChanged` | Delete persisted Account, reset in-memory Account, delete access token |
+| `SIGN_OUT`  | `OnAccountChanged` + `OnAuthenticationChanged` | Delete persisted Account, reset in-memory Account, delete access token |
 
 ## Authentication
 | Action  | OnChanged event | Description |
