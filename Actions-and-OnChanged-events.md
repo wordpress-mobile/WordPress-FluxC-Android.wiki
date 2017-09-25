@@ -5,6 +5,7 @@ This reference table might be slightly out of date. The best place for a complet
 | ------------- | ------------- | ------------- |
 | `FETCH_ACCOUNT`  | `OnAccountChanged`  | Request fetch of account information |
 | `FETCH_SETTINGS`  | `OnAccountChanged`  | Request fetch of account settings |
+| `SEND_VERIFICATION_EMAIL`  | `OnAccountChanged`  | Request verification email for unverified accounts |
 | `PUSH_SETTINGS`  | `OnAccountChanged` | Save changes to account settings to the server |
 | `CREATE_NEW_ACCOUNT`  | `OnNewUserCreated` | Create new account (can be used to validate the account before creation) |
 | `IS_AVAILABLE_BLOG`  | `OnAvailabilityChecked` | Check if a site is available to be registered on WordPress.com |
@@ -86,3 +87,9 @@ This reference table might be slightly out of date. The best place for a complet
 | `PUSH_TERM`  | `OnTermUploaded`  | Upload a new term to site |
 | `UPDATE_TERM`  | `OnTaxonomyChanged` | Update local term data |
 | `REMOVE_ALL_TERMS`  | `OnTaxonomyChanged` | Remove all locally persisted terms (all sites) |
+
+## Uploads (Posts containing uploading Media)
+| Action  | OnChanged event | Description |
+| ------------- | ------------- | ------------- |
+| `CANCEL_POST`  | `OnUploadChanged`  | Mark a post that was registered as pending upload as cancelled |
+| `CLEAR_MEDIA_FOR_POST`  | `OnUploadChanged`  | Clear given media from the list of media associated with a pending post |
