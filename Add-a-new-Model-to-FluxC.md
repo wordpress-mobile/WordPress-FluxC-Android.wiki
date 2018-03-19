@@ -26,6 +26,6 @@ public class TestModel implements Identifiable {
 }
 ```
 
-* Edit the `WellSqlConfig` class, and add the new model class to the `TABLES` array.
+* Edit the `WellSqlConfig` class, and add a migration step for the new table (see other `CREATE TABLE ...` entries in the `onUpgrade()` method
 
 * If you add any test, make sure the WellSqlConfig is used in the test setup or create the new table yourself.
