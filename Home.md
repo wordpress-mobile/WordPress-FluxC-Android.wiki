@@ -1,5 +1,6 @@
 # Using FluxC as a library
-* [General Architecture](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/%5BDeprecated%5D-Architecture)
+* [General Architecture with Coroutines](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/Architecture) 
+* [Previous Event-driven Architecture](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/%5BDeprecated%5D-Architecture)
 * [Using FluxC](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/Using-FluxC)
 * [Map of Actions to OnChanged events](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/Actions-and-OnChanged-events)
 
