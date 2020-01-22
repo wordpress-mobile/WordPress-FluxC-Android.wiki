@@ -1,6 +1,14 @@
 _This guide is currently WIP and its contents might change significantly while the rest of the guide is fleshed out. If you have any questions/feedback, please reach out to @oguzkocer._
 
-// TODO: Add table of contents once its ready
+**Table of Contents** // TODO: Add links for each page
+1. [Introduction](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/ListStore-Guide:-Introduction-(WIP))
+2. [Most important component: The `ListDescriptor`](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/ListStore-Guide:-ListDescriptor-(WIP))
+3. [How to consume an existing list](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/ListStore-Guide:-Consuming-a-list-(WIP))
+4. [How to implement a new list](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/ListStore-Guide:-Adding-a-new-list-(WIP))
+5. Sectioning (link added in consumption)
+6. Consider this! (Common gotchas)
+7. Internals
+
 
 ---
 
