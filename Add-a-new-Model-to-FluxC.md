@@ -1,10 +1,8 @@
 ### Room
 
-A model can be created in `org.wordpress.android.fluxc.persistence.entity`.
-
-The model has to be registered in `org.wordpress.android.fluxc.persistence::WCAndroidDatabase`.
-
-Make sure to add either manual or auto migration with a test in `MigrationTests`
+* A model can be created in `org.wordpress.android.fluxc.persistence.entity`.
+* The model has to be registered in `org.wordpress.android.fluxc.persistence::WCAndroidDatabase`.
+* Make sure to add either manual or auto migration with a test in `MigrationTests`
 
 ### WellSql (deprecated)
 
