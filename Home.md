@@ -3,7 +3,7 @@
 * [Using FluxC](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/Using-FluxC)
 
 ### Using FluxC as a library (Deprecated, but important to understand the legacy code)
-* [Event-driven Architecture(https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/%5BDeprecated%5D-Architecture)
+* [Event-driven Architecture](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/%5BDeprecated%5D-Architecture)
 * [Map of Actions to OnChanged events](https://github.com/wordpress-mobile/WordPress-FluxC-Android/wiki/Actions-and-OnChanged-events)
 
 ### Contributing to FluxC
